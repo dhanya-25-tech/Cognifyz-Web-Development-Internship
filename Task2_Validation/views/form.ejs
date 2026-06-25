@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Registration Form - Task 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .validation-info {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #1565c0;
+            margin-bottom: 20px;
+        }
+        
+        .error-box {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .error-box.show {
+            display: block;
+        }
+        
+        .error-box h3 {
+            color: #c62828;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .error-list {
+            list-style: none;
+        }
+        
+        .error-list li {
+            color: #d32f2f;
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .error-list li:before {
+            content: "✗";
+            margin-right: 8px;
+            font-weight: bold;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .required {
+            color: #f44336;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="url"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="tel"]:focus,
+        input[type="number"]:focus,
+        input[type="url"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        input.error,
+        textarea.error {
+            border-color: #f44336;
+            background-color: #ffebee;
+        }
+        
+        input.valid {
+            border-color: #4caf50;
+            background-color: #f1f8f5;
+        }
+        
+        .field-hint {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        .password-strength {
+            margin-top: 8px;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+        }
+        
+        .password-strength-bar.weak {
+            width: 33%;
+            background: #f44336;
+        }
+        
+        .password-strength-bar.medium {
+            width: 66%;
+            background: #ff9800;
+        }
+        
+        .password-strength-bar.strong {
+            width: 100%;
+            background: #4caf50;
+        }
+        
+        .password-strength-text {
+            font-size: 12px;
+            margin-top: 4px;
+            color: #666;
+        }
+        
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        
+        .radio-item,
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+        
+        .radio-item label,
+        .checkbox-item label {
+            margin-bottom: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .char-count {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .links a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 14px;
+        }
+        
+        .links a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .radio-group,
+            .checkbox-group {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Advanced Registration Form</h1>
+            <p class="subtitle">Task 2: Client & Server-Side Validation</p>
+            <div class="validation-info">
+                ✓ All fields are validated both on client-side and server-side
+            </div>
+        </div>
+        
+        <div id="errorBox" class="error-box">
+            <h3>Please fix the following errors:</h3>
+            <ul id="errorList" class="error-list"></ul>
+        </div>
+        
+        <form id="registrationForm" action="/submit" method="POST">
+            <!-- First Name and Last Name -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name <span class="required">*</span></label>
+                    <input type="text" id="firstName" name="firstName" 
+                           placeholder="e.g., John" 
+                           value="<%= formData.firstName || '' %>"
+                           required>
+                    <div class="field-hint">Letters only, minimum 2 characters</div>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name <span class="required">*</span></label>
+                    <input type="text" id="lastName" name="lastName" 
+                           placeholder="e.g., Smith"
+                           value="<%= formData.lastName || '' %>"
+                           required>
+                    <div class="field-hint">Letters only, minimum 2 characters</div>
+                </div>
+            </div>
+            
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" 
+                       placeholder="example@domain.com"
+                       value="<%= formData.email || '' %>"
+                       required>
+                <div class="field-hint">Must be a valid email format</div>
+            </div>
+            
+            <!-- Phone and Age -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" 
+                           placeholder="+1 (555) 123-4567"
+                           value="<%= formData.phone || '' %>">
+                    <div class="field-hint">Optional, minimum 10 digits</div>
+                </div>
+                <div class="form-group">
+                    <label for="age">Age <span class="required">*</span></label>
+                    <input type="number" id="age" name="age" 
+                           placeholder="25"
+                           value="<%= formData.age || '' %>"
+                           min="18" max="120" required>
+                    <div class="field-hint">Between 18 and 120</div>
+                </div>
+            </div>
+            
+            <!-- Gender -->
+            <div class="form-group">
+                <label>Gender</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="male" name="gender" value="Male" <%= formData.gender === 'Male' ? 'checked' : '' %>>
+                        <label for="male">Male</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="female" name="gender" value="Female" <%= formData.gender === 'Female' ? 'checked' : '' %>>
+                        <label for="female">Female</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="other" name="gender" value="Other" <%= formData.gender === 'Other' ? 'checked' : '' %>>
+                        <label for="other">Other</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Country -->
+            <div class="form-group">
+                <label for="country">Country <span class="required">*</span></label>
+                <select id="country" name="country" required>
+                    <option value="">Select a country</option>
+                    <option value="USA" <%= formData.country === 'USA' ? 'selected' : '' %>>United States</option>
+                    <option value="UK" <%= formData.country === 'UK' ? 'selected' : '' %>>United Kingdom</option>
+                    <option value="Canada" <%= formData.country === 'Canada' ? 'selected' : '' %>>Canada</option>
+                    <option value="Australia" <%= formData.country === 'Australia' ? 'selected' : '' %>>Australia</option>
+                    <option value="India" <%= formData.country === 'India' ? 'selected' : '' %>>India</option>
+                    <option value="Germany" <%= formData.country === 'Germany' ? 'selected' : '' %>>Germany</option>
+                    <option value="France" <%= formData.country === 'France' ? 'selected' : '' %>>France</option>
+                </select>
+            </div>
+            
+            <!-- Website -->
+            <div class="form-group">
+                <label for="website">Website</label>
+                <input type="url" id="website" name="website" 
+                       placeholder="https://example.com"
+                       value="<%= formData.website || '' %>">
+                <div class="field-hint">Optional, must be valid URL (e.g., https://example.com)</div>
+            </div>
+            
+            <!-- Bio -->
+            <div class="form-group">
+                <label for="bio">Bio/About You</label>
+                <textarea id="bio" name="bio" 
+                          placeholder="Tell us about yourself..."><%= formData.bio || '' %></textarea>
+                <div class="char-count"><span id="bioCount">0</span>/500 characters</div>
+            </div>
+            
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password <span class="required">*</span></label>
+                <input type="password" id="password" name="password" 
+                       placeholder="••••••••"
+                       required>
+                <div class="field-hint">Min 8 chars: 1 uppercase, 1 lowercase, 1 number, 1 special char (!@#$%^&*)</div>
+                <div class="password-strength">
+                    <div id="passwordStrengthBar" class="password-strength-bar"></div>
+                </div>
+                <div class="password-strength-text" id="passwordStrengthText"></div>
+            </div>
+            
+            <!-- Confirm Password -->
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                <input type="password" id="confirmPassword" name="confirmPassword" 
+                       placeholder="••••••••"
+                       required>
+                <div class="field-hint">Must match the password above</div>
+            </div>
+            
+            <!-- Terms & Conditions -->
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="agreeTerms" name="agreeTerms" 
+                               <%= formData.agreeTerms === 'on' ? 'checked' : '' %>>
+                        <label for="agreeTerms">I agree to the Terms & Conditions <span class="required">*</span></label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Submit Button -->
+            <button type="submit">Register</button>
+            
+            <!-- Links -->
+            <div class="links">
+                <a href="/submissions">View Submissions</a>
+                <a href="/validation-info">Validation Rules</a>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Inline JavaScript for Client-Side Validation -->
+    <script>
+        const form = document.getElementById('registrationForm');
+        const errorBox = document.getElementById('errorBox');
+        const errorList = document.getElementById('errorList');
+        const bioTextarea = document.getElementById('bio');
+        const bioCount = document.getElementById('bioCount');
+        const passwordInput = document.getElementById('password');
+        const passwordStrengthBar = document.getElementById('passwordStrengthBar');
+        const passwordStrengthText = document.getElementById('passwordStrengthText');
+        
+        // ========================================
+        // VALIDATION FUNCTIONS (Client-Side)
+        // ========================================
+        
+        function validateEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
+        
+        function validatePhone(phone) {
+            if (phone.trim() === '') return true; // Optional field
+            const regex = /^[\d\s\-\+\(\)]+$/;
+            const digitsOnly = phone.replace(/\D/g, '');
+            return regex.test(phone) && digitsOnly.length >= 10;
+        }
+        
+        function validatePassword(password) {
+            return password.length >= 8 &&
+                   /[A-Z]/.test(password) &&
+                   /[a-z]/.test(password) &&
+                   /[0-9]/.test(password) &&
+                   /[!@#$%^&*]/.test(password);
+        }
+        
+        function isValidUrl(url) {
+            if (url.trim() === '') return true; // Optional field
+            try {
+                new URL(url);
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+        
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[a-z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[!@#$%^&*]/.test(password)) strength++;
+            
+            const bar = passwordStrengthBar;
+            const text = passwordStrengthText;
+            
+            bar.className = 'password-strength-bar';
+            if (strength <= 2) {
+                bar.classList.add('weak');
+                text.textContent = 'Weak password';
+            } else if (strength <= 3) {
+                bar.classList.add('medium');
+                text.textContent = 'Medium password';
+            } else {
+                bar.classList.add('strong');
+                text.textContent = 'Strong password';
+            }
+        }
+        
+        // ========================================
+        // REAL-TIME VALIDATION
+        // ========================================
+        
+        // Bio character count
+        bioTextarea.addEventListener('input', function() {
+            bioCount.textContent = this.value.length;
+            if (this.value.length > 500) {
+                this.classList.add('error');
+            } else {
+                this.classList.remove('error');
+            }
+        });
+        
+        // Password strength indicator
+        passwordInput.addEventListener('input', function() {
+            if (this.value.length > 0) {
+                checkPasswordStrength(this.value);
+            } else {
+                passwordStrengthBar.className = 'password-strength-bar';
+                passwordStrengthText.textContent = '';
+            }
+        });
+        
+        // Email validation on blur
+        document.getElementById('email').addEventListener('blur', function() {
+            if (this.value && !validateEmail(this.value)) {
+                this.classList.add('error');
+            } else {
+                this.classList.remove('error');
+            }
+        });
+        
+        // Phone validation on blur
+        document.getElementById('phone').addEventListener('blur', function() {
+            if (this.value && !validatePhone(this.value)) {
+                this.classList.add('error');
+            } else {
+                this.classList.remove('error');
+            }
+        });
+        
+        // Website validation on blur
+        document.getElementById('website').addEventListener('blur', function() {
+            if (this.value && !isValidUrl(this.value)) {
+                this.classList.add('error');
+            } else {
+                this.classList.remove('error');
+            }
+        });
+        
+        // ========================================
+        // FORM SUBMISSION
+        // ========================================
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = {
+                firstName: document.getElementById('firstName').value.trim(),
+                lastName: document.getElementById('lastName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                age: document.getElementById('age').value.trim(),
+                password: document.getElementById('password').value,
+                confirmPassword: document.getElementById('confirmPassword').value,
+                website: document.getElementById('website').value.trim()
+            };
+            
+            // Client-side validation
+            const errors = [];
+            
+            if (!formData.firstName) {
+                errors.push('First Name is required');
+            } else if (formData.firstName.length < 2) {
+                errors.push('First Name must be at least 2 characters');
+            } else if (!/^[a-zA-Z\s]+$/.test(formData.firstName)) {
+                errors.push('First Name can only contain letters');
+            }
+            
+            if (!formData.lastName) {
+                errors.push('Last Name is required');
+            } else if (formData.lastName.length < 2) {
+                errors.push('Last Name must be at least 2 characters');
+            } else if (!/^[a-zA-Z\s]+$/.test(formData.lastName)) {
+                errors.push('Last Name can only contain letters');
+            }
+            
+            if (!formData.email) {
+                errors.push('Email is required');
+            } else if (!validateEmail(formData.email)) {
+                errors.push('Please enter a valid email address');
+            }
+            
+            if (formData.phone && !validatePhone(formData.phone)) {
+                errors.push('Phone number must be valid (at least 10 digits)');
+            }
+            
+            if (!formData.age) {
+                errors.push('Age is required');
+            } else if (parseInt(formData.age) < 18 || parseInt(formData.age) > 120) {
+                errors.push('Age must be between 18 and 120');
+            }
+            
+            if (!formData.password) {
+                errors.push('Password is required');
+            } else if (!validatePassword(formData.password)) {
+                errors.push('Password must have 8+ chars: 1 uppercase, 1 lowercase, 1 number, 1 special char');
+            }
+            
+            if (!formData.confirmPassword) {
+                errors.push('Please confirm your password');
+            } else if (formData.password !== formData.confirmPassword) {
+                errors.push('Passwords do not match');
+            }
+            
+            if (formData.website && !isValidUrl(formData.website)) {
+                errors.push('Please enter a valid website URL');
+            }
+            
+            if (!document.getElementById('agreeTerms').checked) {
+                errors.push('You must agree to the Terms & Conditions');
+            }
+            
+            // Display errors or submit
+            if (errors.length > 0) {
+                errorList.innerHTML = errors.map(err => `<li>${err}</li>`).join('');
+                errorBox.classList.add('show');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                errorBox.classList.remove('show');
+                form.submit();
+            }
+        });
+    </script>
+</body>
+</html>

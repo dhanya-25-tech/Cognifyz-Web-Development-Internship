@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission #<%= submission.id %> - Task 3</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient mb-5">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-rocket"></i> Task 3: Advanced CSS
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/submissions">
+                            <i class="fas fa-list"></i> Submissions <span class="badge bg-danger"><%= totalSubmissions %></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="container mb-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li class="breadcrumb-item"><a href="/submissions"><i class="fas fa-list"></i> Submissions</a></li>
+                <li class="breadcrumb-item active">Submission #<%= submission.id %></li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mb-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card card-form shadow-lg border-0 mb-4">
+                    <!-- Header -->
+                    <div class="card-header bg-gradient text-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h3 class="mb-0"><%= submission.fullName %></h3>
+                                <small class="text-white-50">Submission #<%= submission.id %></small>
+                            </div>
+                            <span class="badge bg-success bg-opacity-75 p-2">
+                                <i class="fas fa-check-circle"></i> Verified
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="card-body p-5">
+                        <!-- Personal Information Section -->
+                        <div class="detail-section mb-5">
+                            <h5 class="section-title mb-4">
+                                <i class="fas fa-user-circle"></i> Personal Information
+                            </h5>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="detail-box">
+                                        <label class="detail-label">Full Name</label>
+                                        <p class="detail-text"><%= submission.fullName %></p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="detail-box">
+                                        <label class="detail-label">Age</label>
+                                        <p class="detail-text"><%= submission.age %> years old</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="detail-box">
+                                        <label class="detail-label">Gender</label>
+                                        <p class="detail-text"><%= submission.gender %></p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="detail-box">
+                                        <label class="detail-label">Country</label>
+                                        <p class="detail-text">
+                                            <i class="fas fa-globe"></i> <%= submission.country %>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-5">
+
+                        <!-- Account Information Section -->
+                        <div class="detail-section mb-5">
+                            <h5 class="section-title mb-4">
+                                <i class="fas fa-lock"></i> Account Information
+                            </h5>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="detail-box">
+                                        <label class="detail-label">Username</label>
+                                        <p class="detail-text">
+                                            <span class="badge bg-primary">@<%= submission.username %></span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="detail-box">
+                                        <label class="detail-label">Email Address</label>
+                                        <p class="detail-text">
+                                            <a href="mailto:<%= submission.email %>">
+                                                <i class="fas fa-envelope"></i> <%= submission.email %>
+                                            </a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-5">
+
+                        <!-- Additional Information Section -->
+                        <div class="detail-section mb-5">
+                            <h5 class="section-title mb-4">
+                                <i class="fas fa-file-alt"></i> Additional Information
+                            </h5>
+                            <div class="detail-box mb-4">
+                                <label class="detail-label">Bio</label>
+                                <p class="detail-text"><%= submission.bio %></p>
+                            </div>
+
+                            <% const interests = Array.isArray(submission.interests)
+                                ? submission.interests
+                                : submission.interests
+                                    ? [submission.interests]
+                                    : [];
+                            %>
+                            <% if (interests.length > 0) { %>
+                                <div class="detail-box mb-4">
+                                    <label class="detail-label">Interests</label>
+                                    <div class="interests-list">
+                                        <% interests.forEach(interest => { %>
+                                            <span class="badge bg-info text-dark me-2 mb-2">
+                                                <i class="fas fa-heart"></i> <%= interest %>
+                                            </span>
+                                        <% }); %>
+                                    </div>
+                                </div>
+                            <% } %>
+
+                            <div class="detail-box">
+                                <label class="detail-label">Newsletter Subscription</label>
+                                <p class="detail-text">
+                                    <% if (submission.newsletter) { %>
+                                        <span class="badge bg-success">
+                                            <i class="fas fa-check"></i> Subscribed
+                                        </span>
+                                    <% } else { %>
+                                        <span class="badge bg-secondary">
+                                            <i class="fas fa-times"></i> Not Subscribed
+                                        </span>
+                                    <% } %>
+                                </p>
+                            </div>
+                        </div>
+
+                        <hr class="my-5">
+
+                        <!-- Submission Details -->
+                        <div class="detail-section">
+                            <h5 class="section-title mb-4">
+                                <i class="fas fa-info-circle"></i> Submission Details
+                            </h5>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="detail-box">
+                                        <label class="detail-label">Submission ID</label>
+                                        <p class="detail-text font-monospace"><%= submission.id %></p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="detail-box">
+                                        <label class="detail-label">Submitted At</label>
+                                        <p class="detail-text">
+                                            <%= new Date(submission.timestamp).toLocaleString() %>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mb-5">
+                    <a href="/submissions" class="btn btn-secondary btn-lg btn-hover">
+                        <i class="fas fa-arrow-left"></i> Back to Submissions
+                    </a>
+                    <a href="/" class="btn btn-primary btn-lg btn-hover">
+                        <i class="fas fa-plus-circle"></i> New Submission
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Quick Info Card -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-light">
+                        <h6 class="mb-0"><i class="fas fa-chart-pie"></i> Quick Stats</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Age Group</span>
+                            <span class="badge bg-primary">
+                                <% if (submission.age < 25) { %>Young
+                                <% } else if (submission.age < 40) { %>Adult
+                                <% } else { %>Senior<% } %>
+                            </span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Status</span>
+                            <span class="badge bg-success">Active</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Total Interests</span>
+                            <span class="badge bg-info">
+                                <%= submission.interests ? submission.interests.length : 0 %>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Share Card -->
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-light">
+                        <h6 class="mb-0"><i class="fas fa-share-alt"></i> Share</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-outline-primary" onclick="copyToClipboard()">
+                                <i class="fas fa-copy"></i> Copy Link
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" onclick="printSubmission()">
+                                <i class="fas fa-print"></i> Print
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white-50 py-5 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 Task 3: Advanced CSS & Responsive Design. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function copyToClipboard() {
+            const url = window.location.href;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('Link copied to clipboard!');
+            });
+        }
+
+        function printSubmission() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

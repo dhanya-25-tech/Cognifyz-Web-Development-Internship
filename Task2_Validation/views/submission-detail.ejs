@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Details - Task 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+        }
+        
+        .breadcrumb {
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 5px;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .header {
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .submission-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .meta-item {
+            background: #f0f7ff;
+            border-left: 4px solid #2196f3;
+            padding: 12px;
+            border-radius: 4px;
+        }
+        
+        .meta-label {
+            font-size: 12px;
+            color: #1565c0;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .meta-value {
+            font-size: 14px;
+            color: #333;
+            margin-top: 4px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-label {
+            font-size: 12px;
+            color: #667eea;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        
+        .info-value {
+            font-size: 14px;
+            color: #333;
+            word-break: break-word;
+        }
+        
+        .info-value.empty {
+            color: #999;
+            font-style: italic;
+        }
+        
+        .info-value a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .info-value a:hover {
+            text-decoration: underline;
+        }
+        
+        .bio-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .bio-label {
+            font-size: 12px;
+            color: #667eea;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        
+        .bio-text {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+        
+        .bio-text.empty {
+            color: #999;
+            font-style: italic;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+        
+        .actions a,
+        .actions button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-back {
+            background: #e0e0e0;
+            color: #333;
+            flex: 1;
+        }
+        
+        .btn-back:hover {
+            background: #d0d0d0;
+            transform: translateY(-2px);
+        }
+        
+        .btn-list {
+            background: #2196f3;
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-list:hover {
+            background: #1976d2;
+            transform: translateY(-2px);
+        }
+        
+        .btn-delete {
+            background: #f44336;
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-delete:hover {
+            background: #d32f2f;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .submission-meta {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="/">Form</a> / 
+            <a href="/submissions">All Submissions</a> / 
+            <span>Submission #<%= data.id %></span>
+        </div>
+        
+        <div class="header">
+            <h1>Submission #<%= data.id %> Details</h1>
+            
+            <div class="submission-meta">
+                <div class="meta-item">
+                    <div class="meta-label">Submission ID</div>
+                    <div class="meta-value"><%= data.id %></div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Submitted At</div>
+                    <div class="meta-value"><%= data.timestamp %></div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Name</div>
+                    <div class="meta-value"><%= data.firstName %> <%= data.lastName %></div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Email</div>
+                    <div class="meta-value"><a href="mailto:<%= data.email %>"><%= data.email %></a></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Personal Information Section -->
+        <div class="section">
+            <div class="section-title">Personal Information</div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">First Name</div>
+                    <div class="info-value"><%= data.firstName %></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Last Name</div>
+                    <div class="info-value"><%= data.lastName %></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Age</div>
+                    <div class="info-value"><%= data.age %></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Gender</div>
+                    <div class="info-value <%= !data.gender ? 'empty' : '' %>"><%= data.gender || 'Not specified' %></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Country</div>
+                    <div class="info-value"><%= data.country %></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contact Information Section -->
+        <div class="section">
+            <div class="section-title">Contact Information</div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Email Address</div>
+                    <div class="info-value"><a href="mailto:<%= data.email %>"><%= data.email %></a></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Phone Number</div>
+                    <div class="info-value <%= !data.phone ? 'empty' : '' %>"><%= data.phone || 'Not provided' %></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Website</div>
+                    <div class="info-value <%= !data.website ? 'empty' : '' %>">
+                        <% if (data.website) { %>
+                            <a href="<%= data.website %>" target="_blank"><%= data.website %></a>
+                        <% } else { %>
+                            Not provided
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bio Section -->
+        <% if (data.bio) { %>
+            <div class="section">
+                <div class="section-title">About You</div>
+                <div class="bio-section">
+                    <div class="bio-label">Bio / About You</div>
+                    <div class="bio-text"><%= data.bio %></div>
+                </div>
+            </div>
+        <% } %>
+        
+        <!-- Actions -->
+        <div class="actions">
+            <a href="/submissions" class="btn-list">← View All Submissions</a>
+            <a href="/" class="btn-back">Back to Form</a>
+            <button class="btn-delete" onclick="deleteSubmission(<%= data.id %>)">Delete Submission</button>
+        </div>
+    </div>
+    
+    <script>
+        function deleteSubmission(id) {
+            if (confirm('Are you sure you want to delete this submission?')) {
+                fetch(`/api/submissions/${id}`, {
+                    method: 'DELETE'
+                }).then(response => response.json())
+                  .then(data => {
+                      if (data.success) {
+                          alert('Submission deleted successfully');
+                          window.location.href = '/submissions';
+                      }
+                  })
+                  .catch(err => alert('Error deleting submission'));
+            }
+        }
+    </script>
+</body>
+</html>

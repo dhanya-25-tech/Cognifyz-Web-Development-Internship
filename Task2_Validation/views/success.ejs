@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful - Task 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            width: 100%;
+            max-width: 700px;
+        }
+        
+        .success-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .success-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: bounce 0.6s ease-out;
+        }
+        
+        @keyframes bounce {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        h1 {
+            color: #28a745;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .submission-id {
+            background: #f0f7ff;
+            border-left: 4px solid #2196f3;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #1565c0;
+            margin-bottom: 20px;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .data-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+            width: 35%;
+        }
+        
+        .data-table td {
+            color: #555;
+        }
+        
+        .empty-value {
+            color: #999;
+            font-style: italic;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        button,
+        a.btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .btn-secondary:hover {
+            background: #d0d0d0;
+            transform: translateY(-2px);
+        }
+        
+        .info-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #2e7d32;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            button,
+            a.btn {
+                width: 100%;
+            }
+            
+            .data-table th {
+                width: 40%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-header">
+            <div class="success-icon">✓</div>
+            <h1>Registration Successful!</h1>
+            <p class="subtitle">Your data has been validated and stored</p>
+        </div>
+        
+        <div class="submission-id">
+            <strong>Submission ID:</strong> <%= data.id %> | <strong>Time:</strong> <%= data.timestamp %>
+        </div>
+        
+        <div class="info-box">
+            ✓ All data passed client-side and server-side validation
+        </div>
+        
+        <table class="data-table">
+            <tr>
+                <th>Field</th>
+                <th>Value</th>
+            </tr>
+            <tr>
+                <td>First Name</td>
+                <td><%= data.firstName %></td>
+            </tr>
+            <tr>
+                <td>Last Name</td>
+                <td><%= data.lastName %></td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td><%= data.email %></td>
+            </tr>
+            <tr>
+                <td>Phone</td>
+                <td><%= data.phone ? data.phone : '<span class="empty-value">Not provided</span>' %></td>
+            </tr>
+            <tr>
+                <td>Age</td>
+                <td><%= data.age %></td>
+            </tr>
+            <tr>
+                <td>Gender</td>
+                <td><%= data.gender ? data.gender : '<span class="empty-value">Not specified</span>' %></td>
+            </tr>
+            <tr>
+                <td>Country</td>
+                <td><%= data.country %></td>
+            </tr>
+            <tr>
+                <td>Website</td>
+                <td><%= data.website ? '<a href="' + data.website + '" target="_blank">' + data.website + '</a>' : '<span class="empty-value">Not provided</span>' %></td>
+            </tr>
+            <tr>
+                <td>Bio</td>
+                <td><%= data.bio ? data.bio.substring(0, 50) + (data.bio.length > 50 ? '...' : '') : '<span class="empty-value">Not provided</span>' %></td>
+            </tr>
+        </table>
+        
+        <div class="buttons">
+            <a href="/submissions" class="btn btn-secondary">View All Submissions</a>
+            <a href="/" class="btn btn-primary">Register Another</a>
+        </div>
+    </div>
+</body>
+</html>

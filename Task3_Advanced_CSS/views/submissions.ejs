@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Submissions - Task 3</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient mb-5">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-rocket"></i> Task 3: Advanced CSS
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/submissions">
+                            <i class="fas fa-list"></i> Submissions <span class="badge bg-danger"><%= totalSubmissions %></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mb-5">
+        <!-- Header -->
+        <div class="row mb-5">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-2">All Submissions</h1>
+                <p class="lead text-muted">Total Submissions: <span class="badge bg-primary"><%= totalSubmissions %></span></p>
+            </div>
+            <div class="col-lg-4 d-flex align-items-center gap-2 justify-content-end flex-wrap">
+                <a href="/" class="btn btn-primary btn-hover">
+                    <i class="fas fa-plus"></i> New Submission
+                </a>
+                <a href="/api/submissions" class="btn btn-info btn-hover">
+                    <i class="fas fa-download"></i> API
+                </a>
+            </div>
+        </div>
+
+        <% if (submissions.length === 0) { %>
+            <!-- Empty State -->
+            <div class="alert alert-info text-center py-5">
+                <i class="fas fa-inbox fa-3x mb-3"></i>
+                <h4>No Submissions Yet</h4>
+                <p class="mb-0">There are no submissions to display. <a href="/" class="alert-link">Create one now!</a></p>
+            </div>
+        <% } else { %>
+            <!-- Submissions List -->
+            <div class="row g-4">
+                <% submissions.forEach(submission => { %>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card submission-card card-hover shadow-sm border-0 h-100 animate-fade-in">
+                            <div class="card-header bg-gradient text-white">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1"><i class="fas fa-user"></i> <%= submission.fullName %></h6>
+                                        <small>#<%= submission.id %></small>
+                                    </div>
+                                    <span class="badge bg-success">Verified</span>
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <!-- Details Grid -->
+                                <div class="submission-info mb-3">
+                                    <div class="info-row">
+                                        <span class="info-label"><i class="fas fa-user-circle"></i> Username:</span>
+                                        <span class="info-value">@<%= submission.username %></span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label"><i class="fas fa-envelope"></i> Email:</span>
+                                        <span class="info-value text-truncate"><%= submission.email %></span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label"><i class="fas fa-birthday-cake"></i> Age:</span>
+                                        <span class="info-value"><%= submission.age %> years</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label"><i class="fas fa-globe"></i> Country:</span>
+                                        <span class="info-value"><%= submission.country %></span>
+                                    </div>
+                                </div>
+
+                                <!-- Interests -->
+                                <% const interests = Array.isArray(submission.interests)
+                                    ? submission.interests
+                                    : submission.interests
+                                        ? [submission.interests]
+                                        : [];
+                                %>
+                                <% if (interests.length > 0) { %>
+                                    <div class="mb-3">
+                                        <small class="text-muted d-block mb-2">
+                                            <i class="fas fa-tags"></i> Interests:
+                                        </small>
+                                        <div class="interests-small">
+                                            <% interests.slice(0, 3).forEach(interest => { %>
+                                                <span class="badge bg-light text-dark"><%= interest %></span>
+                                            <% }); %>
+                                            <% if (interests.length > 3) { %>
+                                                <span class="badge bg-light text-dark">+<%= interests.length - 3 %></span>
+                                            <% } %>
+                                        </div>
+                                    </div>
+                                <% } %>
+
+                                <!-- Bio Preview -->
+                                <p class="bio-preview text-muted small mb-3">
+                                    "<%= submission.bio.substring(0, 80) %>..."
+                                </p>
+
+                                <!-- Meta Info -->
+                                <div class="meta-info text-muted small">
+                                    <i class="fas fa-calendar-alt"></i> 
+                                    <%= new Date(submission.timestamp).toLocaleDateString() %>
+                                </div>
+                            </div>
+
+                            <div class="card-footer bg-light">
+                                <a href="/submission/<%= submission.id %>" class="btn btn-sm btn-outline-primary w-100 btn-hover">
+                                    <i class="fas fa-eye"></i> View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+
+            <!-- Statistics -->
+            <div class="row g-4 mt-5">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number"><%= totalSubmissions %></div>
+                        <div class="stat-label">Total Submissions</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">
+                            <%= submissions.filter(s => s.newsletter).length %>
+                        </div>
+                        <div class="stat-label">Newsletter Subscribers</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">
+                            <%= new Set(submissions.map(s => s.country)).size %>
+                        </div>
+                        <div class="stat-label">Countries</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">
+                            <%= Math.round(submissions.reduce((sum, s) => sum + s.age, 0) / submissions.length) %>
+                        </div>
+                        <div class="stat-label">Average Age</div>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white-50 py-5 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 Task 3: Advanced CSS & Responsive Design. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

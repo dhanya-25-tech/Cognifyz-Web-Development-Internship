@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful - Task 3</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient mb-5">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-rocket"></i> Task 3: Advanced CSS
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/submissions">
+                            <i class="fas fa-list"></i> Submissions <span class="badge bg-danger"><%= totalSubmissions %></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Success Message -->
+    <div class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card card-form shadow-lg border-0 animate-slide-up">
+                    <div class="card-header bg-success text-white">
+                        <h3 class="mb-0">
+                            <i class="fas fa-check-circle"></i> Registration Successful!
+                        </h3>
+                    </div>
+
+                    <div class="card-body p-5 text-center">
+                        <div class="success-icon mb-4">
+                            <i class="fas fa-party-horn"></i>
+                        </div>
+                        <h4 class="mb-3">Thank You, <%= submission.fullName %>!</h4>
+                        <p class="lead text-muted mb-5">
+                            Your registration has been successfully processed and stored in our system.
+                        </p>
+
+                        <!-- Submission Details -->
+                        <div class="submission-details text-start mb-5">
+                            <h5 class="mb-4">Your Information:</h5>
+                            <div class="details-grid">
+                                <div class="detail-item">
+                                    <span class="detail-label">
+                                        <i class="fas fa-user"></i> Full Name
+                                    </span>
+                                    <span class="detail-value"><%= submission.fullName %></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">
+                                        <i class="fas fa-at"></i> Username
+                                    </span>
+                                    <span class="detail-value"><%= submission.username %></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">
+                                        <i class="fas fa-envelope"></i> Email
+                                    </span>
+                                    <span class="detail-value"><%= submission.email %></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">
+                                        <i class="fas fa-birthday-cake"></i> Age
+                                    </span>
+                                    <span class="detail-value"><%= submission.age %> years</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">
+                                        <i class="fas fa-venus-mars"></i> Gender
+                                    </span>
+                                    <span class="detail-value"><%= submission.gender %></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">
+                                        <i class="fas fa-globe"></i> Country
+                                    </span>
+                                    <span class="detail-value"><%= submission.country %></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">
+                                        <i class="fas fa-file-alt"></i> Bio
+                                    </span>
+                                    <span class="detail-value"><%= submission.bio.substring(0, 100) %>...</span>
+                                </div>
+                                <% const interests = Array.isArray(submission.interests)
+                                    ? submission.interests
+                                    : submission.interests
+                                        ? [submission.interests]
+                                        : [];
+                                %>
+                                <% if (interests.length > 0) { %>
+                                    <div class="detail-item">
+                                        <span class="detail-label">
+                                            <i class="fas fa-heart"></i> Interests
+                                        </span>
+                                        <span class="detail-value">
+                                            <% interests.forEach((interest, index) => { %>
+                                                <span class="badge bg-primary"><%= interest %></span>
+                                                <% if (index < interests.length - 1) { %><% } %>
+                                            <% }); %>
+                                        </span>
+                                    </div>
+                                <% } %>
+                                <div class="detail-item">
+                                    <span class="detail-label">
+                                        <i class="fas fa-envelope-open"></i> Newsletter
+                                    </span>
+                                    <span class="detail-value">
+                                        <% if (submission.newsletter) { %>
+                                            <span class="badge bg-success">Subscribed</span>
+                                        <% } else { %>
+                                            <span class="badge bg-secondary">Not Subscribed</span>
+                                        <% } %>
+                                    </span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">
+                                        <i class="fas fa-clock"></i> Submission ID
+                                    </span>
+                                    <span class="detail-value font-monospace"><%= submission.id %></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">
+                                        <i class="fas fa-calendar-alt"></i> Submitted
+                                    </span>
+                                    <span class="detail-value">
+                                        <%= new Date(submission.timestamp).toLocaleString() %>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                            <a href="/submission/<%= submission.id %>" class="btn btn-info btn-lg btn-hover">
+                                <i class="fas fa-eye"></i> View Submission
+                            </a>
+                            <a href="/submissions" class="btn btn-primary btn-lg btn-hover">
+                                <i class="fas fa-list"></i> All Submissions
+                            </a>
+                            <a href="/" class="btn btn-success btn-lg btn-hover">
+                                <i class="fas fa-plus-circle"></i> Register Another
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Cards -->
+    <div class="container mb-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="info-icon text-success">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h5>Secure Storage</h5>
+                    <p>Your data is securely stored on our servers with validation.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="info-icon text-info">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h5>Confirmation Email</h5>
+                    <p>A confirmation email has been sent to your email address.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="info-icon text-warning">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h5>Quick Access</h5>
+                    <p>Access your submission details anytime from the submissions page.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white-50 py-5 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 Task 3: Advanced CSS & Responsive Design. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

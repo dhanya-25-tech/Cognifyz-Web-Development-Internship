@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Submissions - Task 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 20px;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 28px;
+        }
+        
+        .stats {
+            background: #f0f7ff;
+            border-left: 4px solid #2196f3;
+            padding: 12px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #1565c0;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            background: #e0e0e0;
+            color: #333;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            background: #d0d0d0;
+            transform: translateY(-2px);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .empty-state-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h2 {
+            color: #999;
+            margin-bottom: 10px;
+        }
+        
+        .empty-state p {
+            color: #bbb;
+            margin-bottom: 20px;
+        }
+        
+        .submissions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .submission-card {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .submission-card:hover {
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+            border-color: #667eea;
+        }
+        
+        .card-id {
+            background: #667eea;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .card-timestamp {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 15px;
+        }
+        
+        .card-info {
+            margin-bottom: 10px;
+        }
+        
+        .card-info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 8px;
+        }
+        
+        .card-info-label {
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .card-info-value {
+            color: #555;
+            word-break: break-word;
+            max-width: 150px;
+            text-align: right;
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .card-actions a,
+        .card-actions button {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+        
+        .btn-view {
+            background: #2196f3;
+            color: white;
+        }
+        
+        .btn-view:hover {
+            background: #1976d2;
+        }
+        
+        .btn-delete {
+            background: #f44336;
+            color: white;
+            border: none;
+        }
+        
+        .btn-delete:hover {
+            background: #d32f2f;
+        }
+        
+        .table-view {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        .submissions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .submissions-table th,
+        .submissions-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .submissions-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .submissions-table tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .submissions-table td {
+            color: #555;
+        }
+        
+        .truncate {
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .action-cell {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-cell a,
+        .action-cell button {
+            padding: 4px 8px;
+            border: none;
+            border-radius: 3px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .action-cell .btn-view {
+            background: #2196f3;
+            color: white;
+        }
+        
+        .action-cell .btn-view:hover {
+            background: #1976d2;
+        }
+        
+        .action-cell .btn-delete {
+            background: #f44336;
+            color: white;
+        }
+        
+        .action-cell .btn-delete:hover {
+            background: #d32f2f;
+        }
+        
+        .view-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .view-toggle button {
+            padding: 8px 16px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            color: #333;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .view-toggle button.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .submissions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .submissions-table {
+                font-size: 12px;
+            }
+            
+            .submissions-table th,
+            .submissions-table td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Back to Form</a>
+        
+        <div class="header">
+            <h1>All Submissions</h1>
+            <div class="stats">
+                <strong>Total Submissions:</strong> <%= data.length %>
+            </div>
+        </div>
+        
+        <% if (data.length === 0) { %>
+            <div class="empty-state">
+                <div class="empty-state-icon">📋</div>
+                <h2>No Submissions Yet</h2>
+                <p>Submit the form to see your data here</p>
+                <a href="/" style="padding: 10px 20px; background: #667eea; color: white; text-decoration: none; border-radius: 5px; display: inline-block;">Go to Form</a>
+            </div>
+        <% } else { %>
+            <div class="view-toggle">
+                <button class="active" onclick="toggleView('grid')">Grid View</button>
+                <button onclick="toggleView('table')">Table View</button>
+            </div>
+            
+            <!-- Grid View -->
+            <div id="gridView" class="submissions-grid">
+                <% data.forEach(submission => { %>
+                    <div class="submission-card">
+                        <div class="card-id">ID: <%= submission.id %></div>
+                        <div class="card-timestamp"><%= submission.timestamp %></div>
+                        
+                        <div class="card-info">
+                            <div class="card-info-item">
+                                <span class="card-info-label">Name:</span>
+                                <span class="card-info-value"><%= submission.firstName %> <%= submission.lastName %></span>
+                            </div>
+                            <div class="card-info-item">
+                                <span class="card-info-label">Email:</span>
+                                <span class="card-info-value truncate"><%= submission.email %></span>
+                            </div>
+                            <div class="card-info-item">
+                                <span class="card-info-label">Age:</span>
+                                <span class="card-info-value"><%= submission.age %></span>
+                            </div>
+                            <div class="card-info-item">
+                                <span class="card-info-label">Country:</span>
+                                <span class="card-info-value"><%= submission.country %></span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-actions">
+                            <a href="/submissions/<%= submission.id %>" class="btn-view">View Details</a>
+                            <button class="btn-delete" onclick="deleteSubmission(<%= submission.id %>)">Delete</button>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+            
+            <!-- Table View -->
+            <div id="tableView" class="table-view hidden">
+                <table class="submissions-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Age</th>
+                            <th>Country</th>
+                            <th>Timestamp</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% data.forEach(submission => { %>
+                            <tr>
+                                <td><%= submission.id %></td>
+                                <td><%= submission.firstName %> <%= submission.lastName %></td>
+                                <td class="truncate"><%= submission.email %></td>
+                                <td><%= submission.age %></td>
+                                <td><%= submission.country %></td>
+                                <td><%= submission.timestamp %></td>
+                                <td>
+                                    <div class="action-cell">
+                                        <a href="/submissions/<%= submission.id %>" class="btn-view">View</a>
+                                        <button class="btn-delete" onclick="deleteSubmission(<%= submission.id %>)">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </div>
+    
+    <script>
+        function toggleView(view) {
+            const gridView = document.getElementById('gridView');
+            const tableView = document.getElementById('tableView');
+            const buttons = document.querySelectorAll('.view-toggle button');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if (view === 'grid') {
+                gridView.classList.remove('hidden');
+                tableView.classList.add('hidden');
+                event.target.classList.add('active');
+            } else {
+                gridView.classList.add('hidden');
+                tableView.classList.remove('hidden');
+                event.target.classList.add('active');
+            }
+        }
+        
+        function deleteSubmission(id) {
+            if (confirm('Are you sure you want to delete this submission?')) {
+                fetch(`/api/submissions/${id}`, {
+                    method: 'DELETE'
+                }).then(response => response.json())
+                  .then(data => {
+                      if (data.success) {
+                          alert('Submission deleted successfully');
+                          location.reload();
+                      }
+                  })
+                  .catch(err => alert('Error deleting submission'));
+            }
+        }
+    </script>
+</body>
+</html>
